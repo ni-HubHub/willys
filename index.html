@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025 年美中貿易戰敘事策略分析｜互動式研究簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-accent"></span>
+        <span class="brand-text">2025 美中貿易戰敘事策略分析</span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#background" class="nav-link" data-section="background">研究背景</a>
+        <a href="#motivation" class="nav-link" data-section="motivation">動機與問題</a>
+        <a href="#literature" class="nav-link" data-section="literature">理論與文獻</a>
+        <a href="#methodology" class="nav-link" data-section="methodology">研究方法</a>
+        <a href="#coding-lab" class="nav-link" data-section="coding-lab">假設文本實驗室</a>
+        <a href="#corpus" class="nav-link" data-section="corpus">語料與信效度</a>
+        <a href="#contribution" class="nav-link" data-section="contribution">預期貢獻</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-outline-sm" id="togglePresenterMode" title="切換簡報章節快速跳轉 (↑/↓ 或 ←/→)">
+          <span class="dot-live"></span>簡報導覽
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#background" class="mobile-nav-link">研究背景與時間軸</a>
+      <a href="#motivation" class="mobile-nav-link">研究動機與問題</a>
+      <a href="#literature" class="mobile-nav-link">理論架構與文獻探討</a>
+      <a href="#methodology" class="mobile-nav-link">研究方法與流程</a>
+      <a href="#coding-lab" class="mobile-nav-link">假設文本互動拆解</a>
+      <a href="#corpus" class="mobile-nav-link">語料分布與信效度</a>
+      <a href="#contribution" class="mobile-nav-link">研究限制與預期貢獻</a>
+    </div>
+  </header>
+
+  <!-- Presenter Quick Floating Bar (Shown when Presenter Mode is active) -->
+  <aside class="presenter-bar" id="presenterBar" hidden>
+    <div class="presenter-info">
+      <span class="presenter-badge">口試簡報導覽</span>
+      <span id="presenterCurrentTitle">01｜封面概覽</span>
+    </div>
+    <div class="presenter-controls">
+      <button type="button" id="prevSectionBtn" class="pres-btn" title="上一章節 (←)">← 上一節</button>
+      <span id="presenterCounter" class="pres-counter">1 / 8</span>
+      <button type="button" id="nextSectionBtn" class="pres-btn" title="下一章節 (→)">下一節 →</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. HERO SECTION (Slide 1) -->
+    <section id="hero" class="hero-section" data-title="01｜封面概覽">
+      <div class="hero-left-bar"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">碩士論文計畫口試簡報｜互動式研究網站</div>
+          <h1 class="hero-title">2025 年美中貿易戰<br />敘事策略分析</h1>
+          <p class="hero-subtitle">
+            以官方公開文本為核心，結合<strong>戰略敘事（SYS／ID／ISS）</strong>、<strong>新聞框架</strong>與<strong>計算文本分析</strong>，比較美中官方論述、中共內外傳播取向及政策轉折下的敘事調適。
+          </p>
+          <div class="hero-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">研究生</span>
+              <span class="meta-value">吳偉立</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">指導教授</span>
+              <span class="meta-value">劉大華 老師</span>
+            </div>
+            <div class="meta-item meta-wide">
+              <span class="meta-label">口試委員</span>
+              <span class="meta-value">林頌堅 老師、陳靜君 老師</span>
+            </div>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#background" class="btn-primary">開始探索研究架構 ↓</a>
+            <a href="#coding-lab" class="btn-secondary">體驗假設文本拆解實驗室</a>
+          </div>
+        </div>
+
+        <div class="hero-stats-panel">
+          <div class="stat-card accent-teal">
+            <div class="stat-number">520</div>
+            <div class="stat-label">候選來源紀錄</div>
+            <div class="stat-note">中國 423 筆｜美國 97 筆</div>
+          </div>
+          <div class="stat-card accent-gold">
+            <div class="stat-number">4</div>
+            <div class="stat-label">2025 事件分期</div>
+            <div class="stat-note">4/1 至 10/31 觀察窗</div>
+          </div>
+          <div class="stat-card accent-coral">
+            <div class="stat-number">3</div>
+            <div class="stat-label">正式研究問題</div>
+            <div class="stat-note">跨國・雙層傳播・政策轉折</div>
+          </div>
+          <div class="stat-card accent-teal">
+            <div class="stat-number">3</div>
+            <div class="stat-label">AI 模型平行編碼</div>
+            <div class="stat-note">ChatGPT・Gemini・Claude</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESEARCH BACKGROUND & TIMELINE (Slides 2-3) -->
+    <section id="background" class="section section-light" data-title="02｜研究背景與事件分期">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">研究背景</span>
+          <h2 class="section-title">2018 年至 2025 年的美中經貿摩擦與觀察分期</h2>
+          <p class="section-lead">
+            2018 年首輪關稅衝突後，2025 年 4 月至 10 月美中再因關稅、反制與經貿磋商，成為國際關注焦點。
+          </p>
+        </div>
+
+        <!-- 2018 - 2020 - 2025 Macro Cards -->
+        <div class="cards-3-grid">
+          <article class="card top-border-teal">
+            <div class="card-year text-teal">2018</div>
+            <h3 class="card-heading">首輪關稅衝突</h3>
+            <p class="card-body">美國對中國產品加徵關稅，中方採取反制措施，雙邊經貿摩擦升高。</p>
+          </article>
+          <article class="card top-border-gold">
+            <div class="card-year text-gold">2020</div>
+            <h3 class="card-heading">協議與持續分歧</h3>
+            <p class="card-body">雙方簽署第一階段經貿協議，但關稅與其他經貿爭議並未因此全部消除。</p>
+          </article>
+          <article class="card top-border-coral">
+            <div class="card-year text-coral">2025</div>
+            <h3 class="card-heading">新一輪政策交鋒</h3>
+            <p class="card-body">4 月至 10 月出現新一輪關稅措施、貿易反制與經貿磋商，政策工具亦涉及出口管制。</p>
+          </article>
+        </div>
+
+        <div class="callout-box">
+          <strong>研究情境：</strong>2025 年的美中貿易摩擦，兼具政策對抗與持續協商的特徵。
+        </div>
+
+        <!-- Interactive 2025 Phase Explorer (Slide 3) -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>2025 年研究期間與事件分期（點擊各時期檢視互動細節）</h3>
+            <span class="badge-period">觀察期間｜2025 年 4 月 1 日至 10 月 31 日</span>
+          </div>
+
+          <div class="timeline-selector" role="tablist" aria-label="2025 年事件分期">
+            <button type="button" class="phase-btn active" data-phase="p1" role="tab" aria-selected="true">
+              <span class="phase-bar coral"></span>
+              <span class="phase-date text-coral">4/1–5/9</span>
+              <span class="phase-name">衝突急遽升級</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="p2" role="tab" aria-selected="false">
+              <span class="phase-bar teal"></span>
+              <span class="phase-date text-teal">5/10–7/27</span>
+              <span class="phase-name">磋商與暫緩</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="p3" role="tab" aria-selected="false">
+              <span class="phase-bar gold"></span>
+              <span class="phase-date text-gold">7/28–10/24</span>
+              <span class="phase-name">延長與摩擦再起</span>
+            </button>
+            <button type="button" class="phase-btn" data-phase="p4" role="tab" aria-selected="false">
+              <span class="phase-bar teal"></span>
+              <span class="phase-date text-teal">10/25–10/31</span>
+              <span class="phase-name">高層協調</span>
+            </button>
+          </div>
+
+          <div class="phase-detail-panel" id="phaseDetailPanel">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <p class="note-muted">註：以事件進展界定觀察窗；10 月 31 日不代表貿易戰已經結束。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MOTIVATION, PURPOSES & RESEARCH QUESTIONS (Slides 4-7) -->
+    <section id="motivation" class="section section-white" data-title="03｜研究動機與研究問題">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">研究動機與問題</span>
+          <h2 class="section-title">從大國競爭切入官方敘事與三項核心提問</h2>
+          <p class="section-lead">
+            美中既存在戰略競爭，也有深度經貿往來；政策衝突因此同時伴隨對外說明與正當性爭論。
+          </p>
+        </div>
+
+        <!-- Motivation Dual Cards (Slides 4 & 5) -->
+        <div class="cards-2-grid">
+          <div class="card top-border-teal">
+            <h3 class="card-heading text-teal">結構動機｜競爭與相互依存</h3>
+            <p class="card-body">美中具備龐大的經濟與政策影響力；關稅、出口管制與供應鏈措施，不僅是經濟決策，也牽動國際規則及國家關係。</p>
+          </div>
+          <div class="card top-border-coral">
+            <h3 class="card-heading text-coral">傳播動機｜政策如何被說明</h3>
+            <p class="card-body">官方不只宣布政策，也會說明衝突原因、界定自身與對方的角色，並為關稅、反制或協商提出正當化理由。</p>
+          </div>
+          <div class="card top-border-gold">
+            <h3 class="card-heading text-gold">為何需要美方對照？</h3>
+            <p class="card-body">美方的關稅政策與理由構成事件起點；對照美中如何界定問題，才能理解中方反制論述所回應的主張。</p>
+          </div>
+          <div class="card top-border-coral">
+            <h3 class="card-heading text-coral">為何聚焦 2025？</h3>
+            <p class="card-body">比較美中對立論述、中共對內宣傳與對外國際傳播，以及政策轉折中敘事如何延續或調整。既有研究較少同時比較這三個維度。</p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>核心疑問：</strong>相同的經貿衝突，雙方如何透過公開論述建構不同的政治意義？官方如何透過框架選擇與敘事安排，說明政策並爭取正當性？
+        </div>
+
+        <!-- Interactive Purpose <-> RQ Matrix (Slides 6-7) -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>研究目的與正式研究問題（點擊切換檢視對應分析焦點）</h3>
+          </div>
+
+          <div class="rq-interactive-layout">
+            <div class="rq-list" role="tablist" aria-label="研究問題選單">
+              <button type="button" class="rq-tab active" data-rq="rq1">
+                <div class="rq-tab-bar bg-teal"></div>
+                <div class="rq-tab-content">
+                  <span class="rq-code text-teal">RQ1｜美中官方論述（跨國對照）</span>
+                  <span class="rq-question">2025 年美中貿易戰期間，美中雙方的戰略敘事與政策框架有何異同？</span>
+                </div>
+              </button>
+              <button type="button" class="rq-tab" data-rq="rq2">
+                <div class="rq-tab-bar bg-gold"></div>
+                <div class="rq-tab-content">
+                  <span class="rq-code text-gold">RQ2｜對內與對外傳播（雙層傳播）</span>
+                  <span class="rq-question">2025 年美中貿易戰期間，中共對內宣傳與對外傳播的戰略敘事有何差異？</span>
+                </div>
+              </button>
+              <button type="button" class="rq-tab" data-rq="rq3">
+                <div class="rq-tab-bar bg-coral"></div>
+                <div class="rq-tab-content">
+                  <span class="rq-code text-coral">RQ3｜重要轉折情境（政策轉折）</span>
+                  <span class="rq-question">在 2025 年美中貿易戰中，中共官方在「衝突升溫期」與「協商緩和期」所建構的戰略敘事與框架策略有何演變與調適？</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="rq-detail-card" id="rqDetailCard">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THEORETICAL FRAMEWORK & LITERATURE REVIEW (Slides 8-11) -->
+    <section id="literature" class="section section-light" data-title="04｜理論架構與文獻探討">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">文獻探討與理論架構</span>
+          <h2 class="section-title">戰略敘事（SYS／ID／ISS）扣連新聞框架與詞語共現</h2>
+          <p class="section-lead">
+            敘事提供大故事；框架呈現選擇與凸顯；詞語共現提供可能的語意關聯線索。
+          </p>
+        </div>
+
+        <!-- Interactive 3-Level Strategic Narrative Switcher (Slide 8) -->
+        <div class="cards-3-grid">
+          <div class="card top-border-teal interactive-hover">
+            <div class="pill-badge bg-teal-soft text-teal">SYS｜系統敘事</div>
+            <h3 class="card-heading">國際秩序與規則</h3>
+            <p class="card-body">政府如何描繪國際經貿規則、秩序的正當性，以及規則由誰維護或挑戰。</p>
+          </div>
+          <div class="card top-border-gold interactive-hover">
+            <div class="pill-badge bg-gold-soft text-gold">ID｜身分敘事</div>
+            <h3 class="card-heading">國家角色定位</h3>
+            <p class="card-body">政府如何賦予自己、對方或第三方特定角色，例如維護者、受損者或施壓者。</p>
+          </div>
+          <div class="card top-border-coral interactive-hover">
+            <div class="pill-badge bg-coral-soft text-coral">ISS｜議題敘事</div>
+            <h3 class="card-heading">成因與政策理由</h3>
+            <p class="card-body">官方如何連結問題成因、政策回應與目的，說明關稅、反制或協商為何必要。</p>
+          </div>
+        </div>
+
+        <!-- Research Bridging Flow (Slide 9) -->
+        <div class="bridge-flow">
+          <div class="bridge-step">
+            <span class="bridge-num">01</span>
+            <h4>戰略敘事｜大故事</h4>
+            <p>SYS／ID／ISS 辨識秩序、角色及政策方向；追問行動者與事件如何連成一套說法。</p>
+          </div>
+          <div class="bridge-arrow">→</div>
+          <div class="bridge-step">
+            <span class="bridge-num">02</span>
+            <h4>新聞框架｜具體視角</h4>
+            <p>分析問題定義、因果解釋、道德評價與處理建議，以及哪些資訊被凸顯。</p>
+          </div>
+          <div class="bridge-arrow">→</div>
+          <div class="bridge-step">
+            <span class="bridge-num">03</span>
+            <h4>詞語共現｜探索線索</h4>
+            <p>觀察同一文件／片段中哪些詞或行動者經常一起出現，回到全文檢查其關係。</p>
+          </div>
+        </div>
+
+        <!-- Literature Tabs (Slides 10-11) -->
+        <div class="sub-block">
+          <div class="lit-tabs-header">
+            <h3>既有文獻脈絡與研究切入點</h3>
+            <div class="segmented-control" role="tablist">
+              <button type="button" class="seg-btn active" data-lit="us-cn">美中官方論述與政策正當化</button>
+              <button type="button" class="seg-btn" data-lit="in-out">中共對內宣傳與對外國際傳播</button>
+            </div>
+          </div>
+
+          <div class="lit-panel active" id="lit-us-cn">
+            <div class="lit-us-cn-grid">
+              <div class="card top-border-teal">
+                <h4 class="card-heading text-teal">Hu 與 Li（2025）</h4>
+                <p class="card-body">檢視美國貿易代表署（USTR）2017–2019 政策議程，發現「涉中詞數占比」持續攀升。</p>
+                <!-- Clean SVG Trend Chart -->
+                <div class="mini-chart-box">
+                  <div class="mini-chart-title">USTR 政策議程涉中詞數占比</div>
+                  <svg viewBox="0 0 280 110" class="trend-svg" aria-label="4.4% 到 10.3% 再到 17.8% 趨勢圖">
+                    <line x1="30" y1="85" x2="250" y2="85" stroke="#d8e2e7" stroke-width="1.5" />
+                    <polyline fill="none" stroke="#147D82" stroke-width="3" points="50,72 140,52 230,24" />
+                    <circle cx="50" cy="72" r="5" fill="#147D82" />
+                    <circle cx="140" cy="52" r="5" fill="#147D82" />
+                    <circle cx="230" cy="24" r="5" fill="#D25C43" />
+                    <text x="50" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#162235">4.4%</text>
+                    <text x="140" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#162235">10.3%</text>
+                    <text x="230" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#D25C43">17.8%</text>
+                    <text x="50" y="100" text-anchor="middle" font-size="10" fill="#5c6f82">2017</text>
+                    <text x="140" y="100" text-anchor="middle" font-size="10" fill="#5c6f82">2018</text>
+                    <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5c6f82">2019</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="card top-border-gold">
+                <h4 class="card-heading text-gold">Tan 與 Cienki（2024）</h4>
+                <p class="card-body">研究美中貿易談判相關論述的隱喻；指出「政策緩和未必代表對立修辭同步消失」。</p>
+                <div class="lit-takeaway">啟發：RQ3 須同時檢驗緩和期的修辭延續性。</div>
+              </div>
+              <div class="card top-border-coral">
+                <h4 class="card-heading text-coral">Sharaf Eldin（2026）</h4>
+                <p class="card-body">比較 2023–2024 年十份美中官方文件，分析雙方角色定位與政策立場。</p>
+                <div class="lit-takeaway">切入點：以 2025 年相近政策事件，建立更大規模、可比的官方文本證據。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lit-panel" id="lit-in-out" hidden>
+            <div class="cards-3-grid">
+              <div class="card top-border-teal">
+                <h4 class="card-heading text-teal">對內宣傳｜研究脈絡</h4>
+                <p class="card-body">國內政策說明可能涉及社會凝聚、政策支持與集體角色；本研究檢查實證語料中是否有這類敘事主張。</p>
+              </div>
+              <div class="card top-border-gold">
+                <h4 class="card-heading text-gold">對外傳播｜研究脈絡</h4>
+                <p class="card-body">面向國際的官方發布可能凸顯國際規則、國家形象與政策正當性；但不應先驗預設內外必然不同。</p>
+              </div>
+              <div class="card top-border-coral">
+                <h4 class="card-heading text-coral">既有研究｜比較線索</h4>
+                <p class="card-body">包括微博／Twitter 跨平台重組、國內外抗疫敘事素材差異，以及《人民日報》與《中國日報》的議題取捨。</p>
+              </div>
+            </div>
+            <div class="callout-box">
+              <strong>比較焦點：</strong>對內宣傳與對外國際傳播的議題取捨、角色定位及政策正當化。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. METHODOLOGY & PIPELINE (Slides 12-13, 18) -->
+    <section id="methodology" class="section section-white" data-title="05｜研究方法與分析流程">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">研究方法</span>
+          <h2 class="section-title">理論導向編碼、計算文本與質性解讀的互補整合</h2>
+          <p class="section-lead">
+            先建立可查核的敘事分類，再以框架、詞語關聯與原文重建具體的政策說法。
+          </p>
+        </div>
+
+        <div class="cards-3-grid">
+          <article class="card top-border-teal">
+            <div class="pill-badge bg-teal-soft text-teal">主要｜理論導向編碼</div>
+            <p class="card-body">依 SYS／ID／ISS 分類敘事片段；新聞框架由研究者另行判定四項功能（問題定義、因果解釋、道德評價、處理建議）。</p>
+          </article>
+          <article class="card top-border-gold">
+            <div class="pill-badge bg-gold-soft text-gold">輔助｜計算文本</div>
+            <p class="card-body">發布時序、詞頻、TF-IDF、NER 與詞語共現，辨識被凸顯的詞彙、行動者與事件。</p>
+          </article>
+          <article class="card top-border-coral">
+            <div class="pill-badge bg-coral-soft text-coral">整合｜質性解讀</div>
+            <p class="card-body">回到代表性原文，說明角色、因果、責任與政策正當化如何被組織成敘事。</p>
+          </article>
+        </div>
+
+        <!-- Interactive 5-Stage Pipeline (Slide 13) -->
+        <div class="sub-block">
+          <h3 class="sub-heading">完整分析流程與三組比較（點擊流程節點檢視細節）</h3>
+          <div class="pipeline-track" id="pipelineTrack">
+            <button type="button" class="pipe-node active" data-step="0">
+              <span class="pipe-num">1</span>
+              <span class="pipe-title">語料蒐集與清理</span>
+            </button>
+            <span class="pipe-arrow">→</span>
+            <button type="button" class="pipe-node" data-step="1">
+              <span class="pipe-num">2</span>
+              <span class="pipe-title">分析單位建立</span>
+            </button>
+            <span class="pipe-arrow">→</span>
+            <button type="button" class="pipe-node" data-step="2">
+              <span class="pipe-num">3</span>
+              <span class="pipe-title">計算文本與理論導向編碼</span>
+            </button>
+            <span class="pipe-arrow">→</span>
+            <button type="button" class="pipe-node" data-step="3">
+              <span class="pipe-num">4</span>
+              <span class="pipe-title">人工驗證與框架判讀</span>
+            </button>
+            <span class="pipe-arrow">→</span>
+            <button type="button" class="pipe-node" data-step="4">
+              <span class="pipe-num">5</span>
+              <span class="pipe-title">質性戰略敘事重建與解釋</span>
+            </button>
+          </div>
+
+          <div class="pipeline-detail" id="pipelineDetail">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="comparison-triad">
+            <div class="comp-pill" data-comp="c1">美國官方 ↔ 中國官方</div>
+            <div class="comp-pill" data-comp="c2">對內宣傳 ↔ 對外國際傳播</div>
+            <div class="comp-pill" data-comp="c3">衝突 ↔ 緩和</div>
+          </div>
+        </div>
+
+        <!-- Computational Text Analysis 4 Cards (Slide 18) -->
+        <div class="sub-block">
+          <h3 class="sub-heading">計算文本分析四維度：詞語共現提供框架探索線索</h3>
+          <div class="cards-2-grid">
+            <div class="card top-border-teal">
+              <h4 class="card-heading text-teal">發布時序</h4>
+              <p class="card-body">觀察不同事件節點的官方文本發布量，對應衝突升溫與協商緩和的節奏。</p>
+            </div>
+            <div class="card top-border-gold">
+              <h4 class="card-heading text-gold">詞頻與 TF-IDF</h4>
+              <p class="card-body">分語言擷取常見及具區別性的政策詞彙，找出不同階段與取向的關鍵字。</p>
+            </div>
+            <div class="card top-border-coral">
+              <h4 class="card-heading text-coral">NER｜命名實體</h4>
+              <p class="card-body">辨識文本中出現的國家、機關及重要行動者，追蹤誰被提及與賦權。</p>
+            </div>
+            <div class="card top-border-teal">
+              <h4 class="card-heading text-teal">詞語共現｜共同出現</h4>
+              <p class="card-body">以同一分析文件或敘事片段作觀察範圍，尋找詞語關聯。共現僅辨識一起出現的關係，框架功能仍由研究者依完整原文判定。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE HYPOTHETICAL TEXT CODING LAB (Slide 16) -->
+    <section id="coding-lab" class="section section-dark" data-title="06｜假設文本互動拆解實驗室">
+      <div class="container">
+        <div class="section-header light-header">
+          <span class="section-tag tag-dark">互動式方法示範</span>
+          <h2 class="section-title">假設文本互動拆解實驗室</h2>
+          <p class="section-lead">
+            同一段話可同時包含三類敘事；還要辨識框架與詞語關係，才能理解政治說服的安排。請切換下方分析視角體驗編碼過程：
+          </p>
+        </div>
+
+        <div class="lab-controls" role="tablist" aria-label="分析視角切換">
+          <button type="button" class="lab-btn active" data-lens="all">全部視角總覽</button>
+          <button type="button" class="lab-btn" data-lens="narrative">戰略敘事（SYS / ID / ISS）</button>
+          <button type="button" class="lab-btn" data-lens="frame">新聞框架（人工判讀）</button>
+          <button type="button" class="lab-btn" data-lens="cooccur">詞語共現（探索關聯）</button>
+        </div>
+
+        <div class="lab-quote-box" id="labQuoteBox">
+          <div class="quote-label">假設文本原文</div>
+          <p class="quote-text" id="labQuoteText">
+            <!-- Dynamically highlighted spans based on selected lens -->
+          </p>
+          <div class="quote-legend" id="labLegend"></div>
+        </div>
+
+        <div class="lab-analysis-grid" id="labAnalysisGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CORPUS, UNITS & RELIABILITY (Slides 14, 15, 17, 19) -->
+    <section id="corpus" class="section section-light" data-title="07｜語料組成、分析單位與信效度">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">語料與品質控管</span>
+          <h2 class="section-title">語料組成、三層分析單位與三模型信效度檢驗</h2>
+          <p class="section-lead">
+            上述數量為候選來源紀錄（共 520 筆）；正式分析須經文本篩選及原文核對。
+          </p>
+        </div>
+
+        <!-- Corpus Distribution Dashboard (Slide 14) -->
+        <div class="corpus-grid">
+          <div class="corpus-card">
+            <div class="corpus-card-head">
+              <h4>候選來源紀錄</h4>
+              <span class="corpus-total">520 筆</span>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <div class="bar-meta"><span>中國官方</span><strong>423 筆 (81.3%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-coral" style="width: 81.3%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>美國官方</span><strong>97 筆 (18.7%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-teal" style="width: 18.7%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="corpus-card">
+            <div class="corpus-card-head">
+              <h4>傳播取向（中方語料）</h4>
+              <span class="corpus-total">423 筆</span>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <div class="bar-meta"><span>對內宣傳</span><strong>227 筆 (53.7%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-gold" style="width: 53.7%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>對外傳播</span><strong>196 筆 (46.3%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-teal" style="width: 46.3%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="corpus-card">
+            <div class="corpus-card-head">
+              <h4>政策情境（中方語料）</h4>
+              <span class="corpus-total">423 筆</span>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <div class="bar-meta"><span>衝突升溫</span><strong>263 筆 (62.2%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-coral" style="width: 62.2%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>協商緩和</span><strong>160 筆 (37.8%)</strong></div>
+                <div class="bar-track"><div class="bar-fill bg-teal" style="width: 37.8%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three-Level Analysis Units (Slide 15) -->
+        <div class="sub-block">
+          <h3 class="sub-heading">三層分析單位階層（點擊層級查看定義與處理原則）</h3>
+          <div class="units-explorer">
+            <div class="unit-tabs">
+              <button type="button" class="unit-btn active" data-unit="source">
+                <span class="unit-level">Layer 1</span>
+                <strong>來源紀錄</strong>
+                <small>語料描述層（520 筆）</small>
+              </button>
+              <button type="button" class="unit-btn" data-unit="doc">
+                <span class="unit-level">Layer 2</span>
+                <strong>分析文件</strong>
+                <small>分布與詞彙比較層</small>
+              </button>
+              <button type="button" class="unit-btn" data-unit="segment">
+                <span class="unit-level">Layer 3</span>
+                <strong>敘事片段</strong>
+                <small>實際敘事編碼單位</small>
+              </button>
+            </div>
+            <div class="unit-detail" id="unitDetail">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tri-Model Reliability Stepper (Slide 17) -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>信效度檢驗｜三模型輔助編碼與人工驗證流程</h3>
+            <span class="badge-period">ChatGPT・Gemini・Claude 獨立判定</span>
+          </div>
+          <div class="reliability-stepper" id="reliabilityStepper">
+            <div class="rel-step active" data-rel="0">
+              <span class="rel-num">01</span>
+              <div class="rel-body">
+                <strong>試編碼</strong>
+                <p>20 至 30 筆跨來源、跨語言文本修訂手冊</p>
+              </div>
+            </div>
+            <div class="rel-step" data-rel="1">
+              <span class="rel-num">02</span>
+              <div class="rel-body">
+                <strong>人工參照</strong>
+                <p>在看模型判定前完成獨立人工驗證樣本</p>
+              </div>
+            </div>
+            <div class="rel-step" data-rel="2">
+              <span class="rel-num">03</span>
+              <div class="rel-body">
+                <strong>平行編碼</strong>
+                <p>三模型分別判定 SYS／ID／ISS 並提供引句</p>
+              </div>
+            </div>
+            <div class="rel-step" data-rel="3">
+              <span class="rel-num">04</span>
+              <div class="rel-body">
+                <strong>分歧裁決</strong>
+                <p>分歧者人工核對；一致者分層抽 10% 複核</p>
+              </div>
+            </div>
+            <div class="rel-step" data-rel="4">
+              <span class="rel-num">05</span>
+              <div class="rel-body">
+                <strong>品質檢驗</strong>
+                <p>依語言與類目計算精確率 Precision、召回率 Recall、F1 分數</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout-box">
+            <strong>品質門檻：</strong>模型一致不等於分類正確；F1 低於 <code>0.80</code> 為本研究自行設定的檢討門檻，模型品質以人工裁決前的輸出評估。
+          </div>
+        </div>
+
+        <!-- Limitations & Quality Control (Slide 19) -->
+        <div class="sub-block">
+          <h3 class="sub-heading">研究限制與品質控管</h3>
+          <div class="cards-2-grid">
+            <div class="card top-border-teal">
+              <h4 class="card-heading text-teal">文類與機關差異</h4>
+              <p class="card-body">依政策事件、來源與文類分層，避免把文類差異誤當成國別差異。</p>
+            </div>
+            <div class="card top-border-gold">
+              <h4 class="card-heading text-gold">語言／管道不是實際受眾</h4>
+              <p class="card-body">分析預期傳播取向，不以文本直接證明閱聽人或宣傳效果。</p>
+            </div>
+            <div class="card top-border-coral">
+              <h4 class="card-heading text-coral">詞語共現不是框架自動辨識</h4>
+              <p class="card-body">共現僅作探索線索，四項框架功能仍由研究者核對原文。</p>
+            </div>
+            <div class="card top-border-teal">
+              <h4 class="card-heading text-teal">AI 與人工判定皆有誤差</h4>
+              <p class="card-body">透過獨立人工參照、三模型分歧裁決、分層複核與間隔重編降低偏誤。</p>
+            </div>
+          </div>
+          <div class="callout-box">
+            <strong>推論邊界：</strong>研究結論以公開文本可觀察的證據為限，不推論受眾效果或決策者意圖。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EXPECTED CONTRIBUTION (Slide 20) -->
+    <section id="contribution" class="section section-dark closing-section" data-title="08｜研究預期貢獻">
+      <div class="container closing-container">
+        <div class="closing-left-bar"></div>
+        <div class="closing-content">
+          <span class="section-tag tag-dark">結語與展望</span>
+          <h2 class="closing-title">研究預期貢獻</h2>
+          <p class="closing-text">
+            比較美中雙方如何建構經貿衝突的責任歸屬與政策正當性，並觀察中共在不同傳播取向及政策情境下的敘事調整。
+          </p>
+          <div class="closing-divider"></div>
+          <div class="closing-footer-row">
+            <div class="closing-thanks">敬請口試委員指導</div>
+            <a href="#hero" class="btn-outline-light">↑ 回到簡報首頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
